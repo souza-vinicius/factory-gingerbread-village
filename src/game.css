@@ -1,0 +1,172 @@
+.gingerbread-game,
+.gingerbread-game * {
+  box-sizing: border-box;
+}
+
+.gingerbread-game {
+  --game-berry: #963f50;
+  --game-berry-dark: #743141;
+  --game-ginger: #815039;
+  --game-muted: #72655a;
+  display: grid;
+  gap: 11px;
+  width: 100%;
+  padding: 14px;
+  color: #35261f;
+  font-family: var(--sans, "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif);
+}
+
+.gingerbread-game__stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0;
+}
+
+.gingerbread-game__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gingerbread-game__label {
+  color: var(--game-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gingerbread-game__value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  margin: 0;
+  color: var(--game-ginger);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gingerbread-game__time-unit {
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.gingerbread-game__canvas {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 36vw, 290px);
+  overflow: hidden;
+  border: 1px solid rgb(53 38 31 / 15%);
+  border-radius: 5px;
+  background: #f3f0e5;
+  touch-action: none;
+}
+
+.gingerbread-game__canvas:focus-visible,
+.gingerbread-game__button:focus-visible {
+  outline: 3px solid #b6873e;
+  outline-offset: 3px;
+}
+
+.gingerbread-game__instructions {
+  margin: 0;
+  color: var(--game-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.gingerbread-game__controls {
+  display: grid;
+  grid-template-columns: minmax(42px, 1fr) minmax(126px, 1.5fr) minmax(42px, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.gingerbread-game__button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(116 49 65 / 34%);
+  border-radius: 999px;
+  background: #fffdf7;
+  color: var(--game-berry-dark);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.gingerbread-game__button:hover {
+  border-color: var(--game-berry);
+  background: #fbf1e9;
+}
+
+.gingerbread-game__button:active {
+  transform: translateY(1px);
+}
+
+.gingerbread-game__direction {
+  width: 46px;
+  justify-self: center;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.gingerbread-game__start {
+  width: 100%;
+  padding: 0 16px;
+  background: var(--game-berry);
+  color: #fffdf7;
+  font-size: 0.82rem;
+}
+
+.gingerbread-game__start:hover {
+  border-color: var(--game-berry-dark);
+  background: var(--game-berry-dark);
+  color: #fffdf7;
+}
+
+.gingerbread-game__status {
+  min-height: 1.35em;
+  margin: 0;
+  color: var(--game-berry-dark);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 360px) {
+  .gingerbread-game {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .gingerbread-game__controls {
+    grid-template-columns: 42px minmax(110px, 1fr) 42px;
+    gap: 8px;
+  }
+
+  .gingerbread-game__direction {
+    width: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gingerbread-game .gingerbread-game__button {
+    transition: none;
+  }
+
+  .gingerbread-game .gingerbread-game__button:active {
+    transform: none;
+  }
+}
